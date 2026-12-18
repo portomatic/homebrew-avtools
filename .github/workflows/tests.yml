@@ -1,5 +1,6 @@
 name: brew test-bot
 on:
+  workflow_dispatch: {}
   push:
     branches:
       - main
@@ -11,7 +12,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-latest') && 't5host-e0a13f47c81df91a2f4d-0' || 't5host-e0a13f47c81df91a2f4d-parked' }}"
     steps:
       - name: Install Bubblewrap and enable rootless user namespaces (Linux)
         if: runner.os == 'Linux'
@@ -55,7 +56,7 @@ jobs:
           path: '*.bottle.*'
 
   merge:
-    runs-on: ubuntu-24.04
+    runs-on: "t5host-e0a13f47c81df91a2f4d-parked"
     needs: test-bot
     steps:
       - name: Merge Artifacts
